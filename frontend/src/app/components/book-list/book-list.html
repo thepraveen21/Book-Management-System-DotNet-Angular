@@ -1,0 +1,77 @@
+<div class="page">
+
+  <!-- Hero Header -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">Library Management System</div>
+      <h1>Book<span>shelf</span></h1>
+      
+    </div>
+    <div class="hero-right">
+      <div class="stat-box">
+        <span class="num">{{ books.length }}</span>
+        <span class="lbl">Total Books</span>
+      </div>
+      <div class="divider-v"></div>
+      <button class="btn-add" (click)="onAdd()">
+        <span class="icon">＋</span> Add New Book
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Form -->
+    <div *ngIf="showForm">
+      <app-book-form
+        [book]="selectedBook"
+        (saved)="onFormSaved()"
+        (cancelled)="onFormCancelled()">
+      </app-book-form>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card" *ngIf="books.length > 0; else emptyState">
+      <div class="table-head">
+        <span>Title</span>
+        <span>Author</span>
+        <span>ISBN</span>
+        <span>Published</span>
+        <span>Actions</span>
+      </div>
+      <div class="book-row"
+           *ngFor="let book of books; let i = index"
+           [style.animation-delay]="(i * 0.06) + 's'">
+        <div class="book-title">{{ book.title }}</div>
+        <div class="book-author">{{ book.author }}</div>
+        <div class="book-isbn">{{ book.isbn }}</div>
+        <div class="book-date">{{ book.publicationDate | date:'MMM d, y' }}</div>
+        <div class="row-actions">
+          <button class="btn-edit" (click)="onEdit(book)">Edit</button>
+          <button class="btn-delete" (click)="onDelete(book.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <span class="empty-icon">📚</span>
+        <h3>No books yet</h3>
+        <p>Click "Add New Book" above to start your collection</p>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast"
+     [class.show]="toastVisible"
+     [class.success]="toastType === 'success'"
+     [class.error]="toastType === 'error'"
+     [class.info]="toastType === 'info'">
+  <span class="toast-icon">
+    {{ toastType === 'success' ? '✅' : toastType === 'error' ? '❌' : 'ℹ️' }}
+  </span>
+  {{ toastMessage }}
+</div>
